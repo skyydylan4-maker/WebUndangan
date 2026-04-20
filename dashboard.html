@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Dashboard - Undangan Shila & Jelang</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+            rel="stylesheet">
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+        <link rel="stylesheet" href="dashboard.css">
+    </head>
+    <body>
+        <div class="login-screen" id="loginScreen">
+            <div class="login-bg"></div>
+            <div class="login-overlay"></div>
+            <div class="login-box">
+                <div class="login-icon"><i class="fas fa-lock"></i></div>
+                <h1>Dashboard Admin</h1>
+                <p>Masukkan password untuk mengakses dashboard</p>
+                <form id="loginForm">
+                    <div class="login-input-group">
+                        <i class="fas fa-key"></i>
+                        <input type="password" id="loginPassword"
+                            placeholder="Password" autocomplete="off" required>
+                    </div>
+                    <button type="submit" class="login-btn"><span>Masuk</span><i
+                            class="fas fa-arrow-right"></i></button>
+                    <p class="login-error" id="loginError"></p>
+                </form>
+            </div>
+        </div>
+
+        <div class="dashboard" id="dashboard" style="display:none;">
+            <div class="dash-bg"></div>
+            <div class="dash-overlay"></div>
+            <header class="dash-header">
+                <div class="dash-header-left">
+                    <h1><i class="fas fa-heart"></i> Dashboard Pernikahan</h1>
+                    <p>Shila & Jelang</p>
+                </div>
+                <div class="dash-header-right">
+                    <button class="dash-refresh" onclick="refreshData()"
+                        title="Refresh Data">
+                        <i class="fas fa-sync-alt" id="refreshIcon"></i>
+                    </button>
+                    <button class="dash-logout" onclick="logout()"><i
+                            class="fas fa-sign-out-alt"></i> Keluar</button>
+                </div>
+            </header>
+
+            <div class="dash-stats" id="dashStats">
+                <div class="stat-card"><div class="stat-icon"><i
+                            class="fas fa-users"></i></div><div
+                        class="stat-info"><div class="stat-number"
+                            id="statTotal">0</div><div class="stat-label">Total
+                            RSVP</div></div></div>
+                <div class="stat-card stat-success"><div class="stat-icon"><i
+                            class="fas fa-user-check"></i></div><div
+                        class="stat-info"><div class="stat-number"
+                            id="statHadir">0</div><div
+                            class="stat-label">Hadir</div></div></div>
+                <div class="stat-card stat-danger"><div class="stat-icon"><i
+                            class="fas fa-user-times"></i></div><div
+                        class="stat-info"><div class="stat-number"
+                            id="statTidak">0</div><div class="stat-label">Tidak
+                            Hadir</div></div></div>
+                <div class="stat-card stat-warning"><div class="stat-icon"><i
+                            class="fas fa-user-friends"></i></div><div
+                        class="stat-info"><div class="stat-number"
+                            id="statPendamping">0</div><div
+                            class="stat-label">Pendamping</div></div></div>
+                <div class="stat-card stat-info"><div class="stat-icon"><i
+                            class="fas fa-comments"></i></div><div
+                        class="stat-info"><div class="stat-number"
+                            id="statUcapan">0</div><div
+                            class="stat-label">Ucapan</div></div></div>
+            </div>
+
+            <div class="dash-tabs">
+                <button class="dash-tab active" onclick="switchTab('rsvp')"><i
+                        class="fas fa-clipboard-list"></i> Data RSVP</button>
+                <button class="dash-tab" onclick="switchTab('wishes')"><i
+                        class="fas fa-envelope-open-text"></i> Buku
+                    Tamu</button>
+            </div>
+
+            <div class="dash-content" id="tabRsvp">
+                <div class="dash-table-wrapper">
+                    <div class="dash-table-header">
+                        <h2>Daftar Tamu RSVP</h2>
+                        <div class="dash-table-actions">
+                            <select id="filterKehadiran"
+                                onchange="filterRSVP()">
+                                <option value="all">Semua</option>
+                                <option value="Hadir">Hadir</option>
+                                <option value="Tidak Hadir">Tidak Hadir</option>
+                            </select>
+                            <input type="text" id="searchRSVP"
+                                placeholder="Cari nama..."
+                                oninput="filterRSVP()">
+                            <button class="dash-btn-export"
+                                onclick="exportCSV('rsvp')"><i
+                                    class="fas fa-download"></i> Export
+                                CSV</button>
+                        </div>
+                    </div>
+                    <div class="dash-table-scroll">
+                        <table class="dash-table" id="rsvpTable">
+                            <thead><tr><th>No</th><th>Waktu</th><th>Nama</th><th>Kehadiran</th><th>Pendamping</th><th>Makanan</th><th>Pesan</th></tr></thead>
+                            <tbody id="rsvpTableBody"><tr><td colspan="7"
+                                        class="dash-empty">Memuat
+                                        data...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dash-content" id="tabWishes" style="display:none;">
+                <div class="dash-table-wrapper">
+                    <div class="dash-table-header">
+                        <h2>Buku Tamu & Ucapan</h2>
+                        <div class="dash-table-actions">
+                            <button class="dash-btn-export"
+                                onclick="exportCSV('wishes')"><i
+                                    class="fas fa-download"></i> Export
+                                CSV</button>
+                        </div>
+                    </div>
+                    <div class="wishes-grid" id="wishesGrid"><div
+                            class="dash-empty">Memuat data...</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="toast-container" id="toastContainer"></div>
+        <script src="config.js"></script>
+        <script src="rsvp.js"></script>
+        <script src="dashboard.js"></script>
+    </body>
+</html>

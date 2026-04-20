@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Undangan Pernikahan Shila & Jelang</title>
+        <meta name="description"
+            content="Undangan Pernikahan Digital Shila & Jelang">
+
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap"
+            rel="stylesheet">
+
+        <!-- Icons -->
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+
+        <!-- Preloader -->
+        <div id="preloader">
+            <div class="preloader-content">
+                <div class="preloader-names">
+                    <span class="preloader-bride">S</span>
+                    <span class="preloader-amp">&</span>
+                    <span class="preloader-groom">J</span>
+                </div>
+                <p class="preloader-text">Memuat Undangan...</p>
+                <div class="preloader-bar"><div
+                        class="preloader-bar-fill"></div></div>
+            </div>
+        </div>
+
+        <!-- Cover / Opening -->
+        <section id="cover" class="section section-cover">
+            <div class="cover-bg"></div>
+            <div class="cover-overlay"></div>
+            <div class="cover-particles" id="particles"></div>
+            <div class="cover-content">
+                <p class="cover-greeting" id="coverGreeting"></p>
+                <div class="cover-portraits">
+                    <div class="portrait portrait-bride">
+                        <div class="portrait-frame">
+                            <img id="bridePhoto" src alt="Mempelai Wanita"
+                                loading="eager">
+                        </div>
+                    </div>
+                    <div class="cover-ampersand">&</div>
+                    <div class="portrait portrait-groom">
+                        <div class="portrait-frame">
+                            <img id="groomPhoto" src alt="Mempelai Pria"
+                                loading="eager">
+                        </div>
+                    </div>
+                </div>
+                <h1 class="cover-names">
+                    <span class="cover-name-bride" id="brideName"></span>
+                    <span class="cover-name-separator">&</span>
+                    <span class="cover-name-groom" id="groomName"></span>
+                </h1>
+                <p class="cover-date" id="coverDate"></p>
+                <button class="btn-open" id="btnOpen"
+                    onclick="openInvitation()">
+                    <i class="fas fa-envelope-open-text"></i>
+                    <span>Buka Undangan</span>
+                </button>
+            </div>
+            <div class="cover-scroll-hint" id="scrollHint"
+                style="display:none;">
+                <span>Scroll ke bawah</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- Main Content (hidden until opened) -->
+        <div id="mainContent" class="main-content" style="display:none;">
+
+            <!-- Invitation Text -->
+            <section class="section section-invitation">
+                <div class="container">
+                    <p class="invitation-text" id="invitationText"></p>
+                </div>
+            </section>
+
+            <!-- Couple Info -->
+            <section class="section section-couple">
+                <div class="container">
+                    <h2 class="section-title">Mempelai</h2>
+                    <div class="couple-cards">
+                        <div class="couple-card animate-on-scroll">
+                            <div class="couple-photo">
+                                <img id="bridePhotoCard" src
+                                    alt="Mempelai Wanita">
+                            </div>
+                            <h3 class="couple-fullname" id="brideFullName"></h3>
+                            <p class="couple-parent" id="brideParent"></p>
+                        </div>
+                        <div class="couple-ampersand animate-on-scroll">&</div>
+                        <div class="couple-card animate-on-scroll">
+                            <div class="couple-photo">
+                                <img id="groomPhotoCard" src
+                                    alt="Mempelai Pria">
+                            </div>
+                            <h3 class="couple-fullname" id="groomFullName"></h3>
+                            <p class="couple-parent" id="groomParent"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Love Story Timeline -->
+            <section class="section section-story">
+                <div class="container">
+                    <h2 class="section-title">Cerita Kami</h2>
+                    <div class="timeline" id="timeline"></div>
+                </div>
+            </section>
+
+            <!-- Countdown -->
+            <section class="section section-countdown">
+                <div class="container">
+                    <h2 class="section-title">Hitung Mundur</h2>
+                    <div class="countdown-grid" id="countdown">
+                        <div class="countdown-item">
+                            <div class="countdown-number" id="cdDays">00</div>
+                            <div class="countdown-label">Hari</div>
+                        </div>
+                        <div class="countdown-separator">:</div>
+                        <div class="countdown-item">
+                            <div class="countdown-number" id="cdHours">00</div>
+                            <div class="countdown-label">Jam</div>
+                        </div>
+                        <div class="countdown-separator">:</div>
+                        <div class="countdown-item">
+                            <div class="countdown-number"
+                                id="cdMinutes">00</div>
+                            <div class="countdown-label">Menit</div>
+                        </div>
+                        <div class="countdown-separator">:</div>
+                        <div class="countdown-item">
+                            <div class="countdown-number"
+                                id="cdSeconds">00</div>
+                            <div class="countdown-label">Detik</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Event Details -->
+            <section class="section section-events">
+                <div class="container">
+                    <h2 class="section-title">Informasi Acara</h2>
+                    <div class="events-grid" id="eventsGrid"></div>
+                </div>
+            </section>
+
+            <!-- Map Section -->
+            <section class="section section-map">
+                <div class="container">
+                    <h2 class="section-title">Denah Lokasi</h2>
+                    <div class="map-container">
+                        <div class="map-tabs" id="mapTabs"></div>
+                        <div class="map-embed" id="mapEmbed"></div>
+                        <div class="map-buttons" id="mapButtons"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gallery -->
+            <section class="section section-gallery">
+                <div class="container">
+                    <h2 class="section-title">Galeri Foto</h2>
+                    <div class="gallery-grid" id="galleryGrid"></div>
+                </div>
+            </section>
+
+            <!-- Video Section (optional) -->
+            <section class="section section-video" id="videoSection"
+                style="display:none;">
+                <div class="container">
+                    <h2 class="section-title">Video Kami</h2>
+                    <div class="video-wrapper">
+                        <iframe id="videoFrame" src frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen></iframe>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gift / Amplop Digital -->
+            <section class="section section-gift">
+                <div class="container">
+                    <h2 class="section-title">Amplop Digital</h2>
+                    <p class="section-subtitle">Doa restu Anda merupakan karunia
+                        yang sangat berarti bagi kami. Namun jika Anda ingin
+                        memberikan tanda kasih, kami menyediakan amplop
+                        digital.</p>
+                    <div class="gift-cards" id="giftCards"></div>
+                </div>
+            </section>
+
+            <!-- RSVP -->
+            <section class="section section-rsvp">
+                <div class="container">
+                    <h2 class="section-title">Konfirmasi Kehadiran</h2>
+                    <p class="section-subtitle">Mohon konfirmasi kehadiran Anda
+                        sebelum acara berlangsung.</p>
+                    <form id="rsvpForm" class="rsvp-form">
+                        <div class="form-group">
+                            <label for="rsvpName">Nama Lengkap <span
+                                    class="required">*</span></label>
+                            <input type="text" id="rsvpName" name="nama"
+                                required placeholder="Masukkan nama Anda">
+                        </div>
+                        <div class="form-group">
+                            <label>Konfirmasi Kehadiran <span
+                                    class="required">*</span></label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="kehadiran"
+                                        value="Hadir" required>
+                                    <span class="radio-custom"></span>
+                                    <span>Hadir</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="kehadiran"
+                                        value="Tidak Hadir">
+                                    <span class="radio-custom"></span>
+                                    <span>Tidak Hadir</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group" id="pendampingGroup">
+                            <label for="rsvpPendamping">Jumlah
+                                Pendamping</label>
+                            <select id="rsvpPendamping" name="pendamping">
+                                <option value="0">Tidak ada</option>
+                                <option value="1">1 Orang</option>
+                                <option value="2">2 Orang</option>
+                                <option value="3">3 Orang</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="makananGroup">
+                            <label>Preferensi Makanan</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="makanan"
+                                        value="Normal" checked>
+                                    <span class="radio-custom"></span>
+                                    <span>Normal</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="makanan"
+                                        value="Vegetarian">
+                                    <span class="radio-custom"></span>
+                                    <span>Vegetarian</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="rsvpMessage">Pesan untuk
+                                Mempelai</label>
+                            <textarea id="rsvpMessage" name="pesan" rows="3"
+                                placeholder="Tuliskan pesan atau ucapan Anda..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit"
+                            id="rsvpSubmitBtn">
+                            <span>Kirim Konfirmasi</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Health Protocol -->
+            <section class="section section-health" id="healthSection"
+                style="display:none;">
+                <div class="container">
+                    <h2 class="section-title">Protokol Kesehatan</h2>
+                    <div class="health-grid" id="healthGrid"></div>
+                </div>
+            </section>
+
+            <!-- Wishes / Buku Tamu -->
+            <section class="section section-wishes">
+                <div class="container">
+                    <h2 class="section-title">Buku Tamu & Ucapan</h2>
+                    <form id="wishesForm" class="wishes-form">
+                        <div class="form-group">
+                            <label for="wishName">Nama <span
+                                    class="required">*</span></label>
+                            <input type="text" id="wishName" name="nama"
+                                required placeholder="Nama Anda">
+                        </div>
+                        <div class="form-group">
+                            <label for="wishMessage">Ucapan & Doa <span
+                                    class="required">*</span></label>
+                            <textarea id="wishMessage" name="ucapan" rows="4"
+                                required
+                                placeholder="Tuliskan ucapan dan doa terbaik Anda..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <span>Kirim Ucapan</span>
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </form>
+                    <div class="wishes-list" id="wishesList">
+                        <div class="wishes-empty">
+                            <i class="fas fa-comment-dots"></i>
+                            <p>Belum ada ucapan. Jadilah yang pertama!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Closing -->
+            <section class="section section-closing">
+                <div class="container">
+                    <p class="closing-text" id="closingText"></p>
+                    <h2 class="closing-names">
+                        <span id="closingBride"></span>
+                        <span class="closing-amp">&</span>
+                        <span id="closingGroom"></span>
+                    </h2>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>Made with <i class="fas fa-heart"></i> for Shila & Jelang</p>
+            </footer>
+        </div>
+
+        <!-- Music Toggle -->
+        <button class="music-toggle" id="musicToggle" onclick="toggleMusic()"
+            style="display:none;">
+            <i class="fas fa-music" id="musicIcon"></i>
+            <span class="music-bars" id="musicBars">
+                <span></span><span></span><span></span>
+            </span>
+        </button>
+
+        <!-- Lightbox -->
+        <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+            <button class="lightbox-close" onclick="closeLightbox()"><i
+                    class="fas fa-times"></i></button>
+            <img id="lightboxImg" src alt>
+            <p class="lightbox-caption" id="lightboxCaption"></p>
+        </div>
+
+        <!-- Toast Notification -->
+        <div class="toast-container" id="toastContainer"></div>
+
+        <!-- Audio Element -->
+        <audio id="bgMusic" loop></audio>
+
+        <!-- Scripts -->
+        <script src="config.js"></script>
+        <script src="rsvp.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>
